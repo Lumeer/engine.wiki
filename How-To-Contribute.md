@@ -99,4 +99,10 @@ If you are requested to do some changes after the code review, follow these step
 ### Commits
 Make sure you always add only a single commit per pull request. If you have made several commits during your development process, squash them into one before sending a pull request.
 
-Write good commit messages. If you have not read [How to Write a Git Commit Message](http://chris.beams.io/posts/git-commit/), do it right now!
+Write good commit messages. Keep them short and self-explanatory. If you have not read [How to Write a Git Commit Message](http://chris.beams.io/posts/git-commit/), do it right now!
+
+If you want to link your commit with an issue in YouTrack, put an issue ID starting with # at the end of a commit message. Example:
+```
+Use Failsafe plugin for integration tests #LMR-31
+```
+A comment with a link to your commit will then be automatically added to the referenced issue in YouTrack.
