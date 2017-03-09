@@ -3,7 +3,7 @@ If you want to contribute to Lumeer engine, read this document in order to save 
 ## Repository
 Before you start working on this project, you will need to set up your Git repository properly. To do so, follow these steps:
 
-1. If you are not familiar with Git, read [this book](https://git-scm.com/book/en/v2). 
+1. If you are not familiar with Git, read at least first 3 chapters of [this book](https://git-scm.com/book/en/v2). 
 2. Set up your Git by following [these instructions](https://help.github.com/articles/set-up-git/).
 3. Fork Lumeer engine repository by following [this guide](https://help.github.com/articles/fork-a-repo/).
 
@@ -74,13 +74,19 @@ Follow these steps to make your contribution as smooth as possible:
 
 3. Make your changes in the project.
 4. Commit your changed files.
-5. Push the commit to your fork of Lumeer engine repository:
+5. If there were any changes in the upstream branch in the meantime, update your local branch with these changes:
+
+    ```
+    git pull -r upstream devel
+    ```
+
+6. Push the commit to your fork of Lumeer engine repository:
 
     ```
     git push -u origin my-branch-name
     ```
 
-6. Go to [Lumeer engine](https://github.com/Lumeer/engine) repository and GitHub will automatically offer you an option to create a pull request from your feature branch.
+7. Go to [Lumeer engine](https://github.com/Lumeer/engine) repository and GitHub will automatically offer you an option to create a pull request from your feature branch.
 
 If you are requested to do some changes after the code review, follow these steps:
 
@@ -90,7 +96,13 @@ If you are requested to do some changes after the code review, follow these step
     git commit -a --amend
     ```
 
-2. Push your commit to your fork:
+2. If there were any changes in the upstream branch in the meantime, update your local branch with these changes:
+
+    ```
+    git pull -r upstream devel
+    ```
+
+3. Push your commit to your fork:
 
     ```
     git push --force
