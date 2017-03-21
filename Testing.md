@@ -36,11 +36,8 @@ $ mvn clean verify -P-default -Dit.test=YourTestClass#yourTestMethod
 
 ### Running tests in IDE
 
-If you want to run integration tests in your IDE, you first need to execute the following command in `Lumeer/engine/war` directory:
+If you want to run integration tests in your IDE, you have to properly configure its Arquillian extension.
+The tests need to use Arquillian container configuration called _WildFly Managed_ with `wildfly-managed` qualifier set.
+If you have the test configuration like this, you should be easily able to run integration tests directly in your IDE.
 
-```
-$ mvn clean dependency:unpack@unpack cargo:run -P-default
-```
-It will configure and run WildFly. You need to keep it running so Arquillian tests are able to connect and use this application server instance.
-
-Then you can easily run integration tests in your IDE.
+Make sure your IDE do not use `tests` Maven profile. Otherwise, this approach will not work.
