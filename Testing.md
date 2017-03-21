@@ -25,13 +25,13 @@ They are switched off by default because it takes more time to run them.
 To explicitly run them, use the following command:
 
 ```
-$ mvn clean verify -P-default
+$ mvn clean verify -Ptests
 ```
 
 You can also run just a single test class or a specific method:
 
 ```
-$ mvn clean verify -P-default -Dit.test=YourTestClass#yourTestMethod
+$ mvn clean verify -Ptests -Dit.test=YourTestClass#yourTestMethod
 ```
 
 ### Running tests in IDE
