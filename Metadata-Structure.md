@@ -12,9 +12,7 @@
          "child-attributes":{
             "child":{
                "attribute-name":"child",
-               "attribute-constraints":[
-
-               ],
+               "attribute-constraints":[],
                "attribute-count":1,
                "child-attributes":{
 
@@ -29,6 +27,24 @@
    ]
 }
 ```
+
+`name` is name of collection given by user,
+
+`internal-name` is actual name of the collection,
+
+`project-id` is project ID,
+
+`attributes` is a document, keys are names of the attributes, values are documents with metadata,
+
+`attribute-constraints` is array of strings with constraints configurations, 
+
+`attribute-count` is a number of documents in collection that contain the attribute, 
+
+`child-attributes` are attributes of nested documents,
+
+`last-time-used` is the time when collection was used for the last time,
+   
+`recently-used-documents` is an array of documents, the first is the one most recently used.
 
 ## DocumentMetadataFacade
 TODO
