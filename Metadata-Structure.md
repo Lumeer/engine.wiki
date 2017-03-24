@@ -22,9 +22,7 @@
       }
    },
    "last-time-used":   ISODate("2017-03-24T17:04:10.989   Z"),
-   "recently-used-documents":[
-
-   ]
+   "recently-used-documents":[]
 }
 ```
 
@@ -44,7 +42,7 @@
 
 `last-time-used` is the time when collection was used for the last time,
    
-`recently-used-documents` is an array of documents, the first is the one most recently used.
+`recently-used-documents` is an array of IDs of documents in collection, the first is the one most recently used.
 
 ## DocumentMetadataFacade
 TODO
