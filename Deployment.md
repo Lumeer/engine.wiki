@@ -5,9 +5,9 @@ This document describes how to use **IntelliJ IDEA** to quickly deploy the appli
 In order to be able to deploy the application by one click, you will first need to configure WildFly in your IDE:
 
 1. Prepare WildFly application server
-    1. Open a command line
+    1. Open a command line in the `engine` folder
     1. Run `mvn clean install -DskipTests`
-    1. Go to `engine/war/target` folder
+    1. Go to `war/target` folder
     1. Copy `wildfly-10.1.0.Final` to some other location (preferably outside of the project)
 1. Enable **JBoss Integration** plugin
     1. Open IntelliJ IDEA
@@ -23,7 +23,7 @@ In order to be able to deploy the application by one click, you will first need 
     1. Go to _Run -> Run/Debug Configurations_
     1. Click on a green plus button
     1. Select _JBoss Server -> Local_
-    1. Change the name to _WildFly_
+    1. Change the name to _Lumeer WildFly_
     1. Choose the previously added application server
     1. Change the URL to `http://localhost:8080/lumeer-engine`
     1. On the _Deployment_ tab add new artifact `engine-war:war`
