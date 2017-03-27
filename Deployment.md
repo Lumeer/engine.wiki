@@ -1,8 +1,22 @@
 This document describes how to use **IntelliJ IDEA** to quickly deploy the application to WildFly application server during the development process. You will need **Ultimate Edition** since the features used here are not available in the Community Edition.
 
+## MongoDB Configuration
+
+You will need your own local instance of MongoDB to run the application on your machine:
+
+1. Install MongoDB
+    1. Go to [MongoDB Download Center](https://www.mongodb.com/download-center)
+    1. Download the latest MongoDB for your platform
+    1. Install MongoDB according to the instructions on the website
+1. Run MongoDB
+    1. Run `mongod` in the command line
+    1. Keep it running during the development process
+
+You can use [MongoDB plugin](https://plugins.jetbrains.com/plugin/7141-mongo-plugin) for IntelliJ IDEA to see the actual content of the database.
+
 ## WildFly Configuration
 
-In order to be able to deploy the application by one click, you will first need to configure WildFly in your IDE:
+In order to be able to deploy the application by one click, you will need to configure WildFly in your IDE:
 
 1. Prepare WildFly application server
     1. Open a command line in the `engine` folder
@@ -28,3 +42,16 @@ In order to be able to deploy the application by one click, you will first need 
     1. Change the URL to `http://localhost:8080/lumeer-engine`
     1. On the _Deployment_ tab add new artifact `engine-war:war`
     1. Save the settings
+
+## Application Deployment
+
+After you have successfully configured both MongoDB and WildFly, you can run the application from your IDE:
+
+1. Deploy the application
+    1. Select previously created _Lumeer WildFly_ configuration in the top right corner of the screen.
+    1. Click run button and wait for the deployment
+    1. Access [some REST endpoint](http://localhost:8080/lumeer-engine/rest/example/document) from your browser
+1. Redeploy the application
+    1. Make some changes in the code
+    1. Click _Update application_ button in the left panel on the bottom of the screen
+    1. Choose if you want to restart the whole server or just redeploy the application
