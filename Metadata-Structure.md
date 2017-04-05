@@ -52,27 +52,34 @@
    	"_meta-creator-user" : user_name,
    	"_meta-update-user" : user_name,
    	"_meta-rights" : [
-         "user_name1" : 1  //execute permissions
-         "user_name2" : 2  //write permissions
-         "user_name3" : 4  //read permissions
-         "user_name4" : 3  //execute and write permissions = 1 + 2
-         "user_name5" : 5  //read and execute permissions = 1 + 4
-         "user_name6" : 6  //write and read permissions = 2 + 4
-         "user_name7" : 7  //full permissions = 1 + 2 + 4
-         "others" : 0  //others is forced to be there, maybe if not presented, that means 0 permissions
+              "user_name1" : 1  //execute permissions
+              "user_name2" : 2  //write permissions
+              "user_name3" : 4  //read permissions
+              "user_name4" : 3  //execute and write permissions = 1 + 2
+              "user_name5" : 5  //read and execute permissions = 1 + 4
+              "user_name6" : 6  //write and read permissions = 2 + 4
+              "user_name7" : 7  //full permissions = 1 + 2 + 4
+              "others" : 0  //others is forced to be there, maybe if not presented, that means 0 permissions
        ],
-    "_meta-group-rights” : [
-         "group_name1" : 1  //execute permissions
-         "group_name2" : 2  //write permissions
-         "group_name3" : 4  //read permissions
-         "group_name4" : 3  //execute and write permissions = 1 + 2
-         "group_name5" : 5  //read and execute permissions = 1 + 4
-         "group_name6" : 6  //write and read permissions = 2 + 4
-         "group_name7" : 7  //full permissions = 1 + 2 + 4
-   	   ]
+       "_meta-group-rights” : [
+              "group_name1" : 1  //execute permissions
+              "group_name2" : 2  //write permissions
+              "group_name3" : 4  //read permissions
+              "group_name4" : 3  //execute and write permissions = 1 + 2
+              "group_name5" : 5  //read and execute permissions = 1 + 4
+              "group_name6" : 6  //write and read permissions = 2 + 4
+              "group_name7" : 7  //full permissions = 1 + 2 + 4
+      ]
    	… (rest of the document) …
-    }
+   }
 ```
+`_meta-create-date` is date of creation document
+`_meta-update-date` is date of last update of document
+`_meta-creator-user` is user who create the document
+`_meta-update-user` is user who perform last update on document
+`_meta-rights` specific rights for users
+`_meta-group-rights` specific rights for user groups
+
 
 ## ViewFacade
 ```
