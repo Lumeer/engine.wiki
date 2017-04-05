@@ -73,11 +73,16 @@
    	… (rest of the document) …
    }
 ```
-`_meta-create-date` is date of creation document
-`_meta-update-date` is date of last update of document
-`_meta-creator-user` is user who create the document
-`_meta-update-user` is user who perform last update on document
-`_meta-rights` specific rights for users
+`_meta-create-date` is date of creation document,
+
+`_meta-update-date` is date of last update of document,
+
+`_meta-creator-user` is user who create the document,
+
+`_meta-update-user` is user who perform last update on document,
+
+`_meta-rights` specific rights for users,
+
 `_meta-group-rights` specific rights for user groups
 
 
