@@ -152,6 +152,7 @@
 
 
 ## ProjectFacade
+```
 {
    "project-id" : projId,
    "organization-id" : orgId,
@@ -166,6 +167,8 @@
    "_meta-color" : color,
    "_meta-default-roles" : ["role1", "role15"]
 }
+```
+
 `project-id` is unique id of the project,
 
 `organization-id` is id of the organization,
@@ -183,3 +186,22 @@
 
 ## OrganizationFacade
 // TODO
+
+
+## UserRolesFacade
+```
+{
+   "organization-id" : orgId,
+   "project-id" : projId,
+   "user-role" : role1,
+   "core-roles" : ["core1", "core2", "core3"]
+}
+```
+
+`organization-id` is id of the organization,
+
+`project-id` is unique id of the project,
+
+`user-role` is the name of the defined role,
+
+`core-roles` are core roles that define `user-role`
