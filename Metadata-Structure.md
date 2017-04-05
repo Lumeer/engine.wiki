@@ -107,4 +107,47 @@
 `configuration` is nested document with arbitrary keys and values.
 
 ## VersionFacade
-TODO
+```
+{
+   {"_id":{"_id" : idOfDocument, "_meta-version" : 3}},
+   // rest of document is same as in DocumentMetadataFacade
+}
+
+## LinkingFacade
+### Main linking table
+{
+ "fromCollection": collection1,
+ "toCollection" : "collection2,
+ "collection_name" : internalNameOfCollection
+ "role" : role
+}
+
+`fromCollection` is name of first collection
+
+`toCollection` is name of second collection
+
+`collection_name` is internal name of collection, where links are located,
+
+`role` is name of role which specify link between collections
+
+### Collection linking table
+{
+   "fromId" : id1,
+   "toId" : id2,
+   "attributes" : {
+         "attr1" : value1,
+         ....
+    }
+}
+`fromId` is id of first document,
+
+`toId` is id of second document,
+
+`attributes` some custom attributes of link
+
+
+## ProjectFacade
+
+
+## OrganizationFacade
+// TODO
