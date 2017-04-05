@@ -152,6 +152,33 @@
 
 
 ## ProjectFacade
+{
+   "project-id" : projId,
+   "organization-id" : orgId,
+   "project-name" : name,
+   "users" : [
+      {"user" : user1, "user-roles":["role1", "role2", "role3"]},
+      {"user" : user2, "user-roles":["role15", "role26", "role31"]},
+      {"user" : user3, "user-roles":["role2", "role3", "role4"]},
+      {"user" : user4, "user-roles":["role2", "role3", "role5"]},
+   ],
+   "_meta-icon": icon,
+   "_meta-color" : color,
+   "_meta-default-roles" : ["role1", "role15"]
+}
+`project-id` is unique id of the project,
+
+`organization-id` is id of the organization,
+
+`project-name` is unique name of the project,
+
+`users` is array of users and their roles,
+
+`_meta-icon` is icon of the project,
+
+`_meta-color` is default color of the project,
+
+`_meta-default-roles` are default role for newly created users
 
 
 ## OrganizationFacade
