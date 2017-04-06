@@ -185,7 +185,35 @@
 
 
 ## OrganizationFacade
-// TODO
+```json
+{ 
+   "organization-id" : "orgId", 
+   "organization-name" : "name", 
+   "organization-info-data" : {}, 
+   "users" : [
+      { "user" : "user1", "user-roles" : ["role1", "role2", "role3"] }, 
+      { "user" : "user2", "user-roles" : ["role4", "role10", "role12"] }, 
+      { "user" : "user3", "user-roles" : ["role3", "role52", "role9"] }
+   ],
+   "_meta-icon" : "icon", 
+   "_meta-color" : "color",
+   "_meta-default-roles" : ["role1", "role2"]
+} 
+```
+
+`organization-id` is unique id of the organization,
+
+`organization-name` is unique name of the organization,
+
+`organization-info-data` is a list of additional organization pieces of information,
+
+`users` is an array of users and their roles,
+
+`_meta-icon` is an icon of the organization,
+
+`_meta-color` is default color of the organization,
+
+`_meta-default-roles` are default roles for newly created users in the organization
 
 
 ## UserRolesFacade
