@@ -1,5 +1,5 @@
 ## CollectionMetadataFacade
-```
+```json
 {
    "name":"CollectionMetadataFacadeCollectionDropOrDecrementAttribute",
    "internal-name":"collection.collectionmetadatafacadecollectiondropordecrementattribute_0",
@@ -45,7 +45,7 @@
 `recently-used-documents` is an array of IDs of documents in collection, the first is the one most recently used.
 
 ## DocumentMetadataFacade
-```
+```json
     {
    	"_meta-create-date" : date,
    	"_meta-update-date" : date,
@@ -87,7 +87,7 @@
 
 
 ## ViewFacade
-```
+```json
 {
    "name":"viewCreateInitialMetadata",
    "view-id":0,
@@ -107,7 +107,7 @@
 `configuration` is nested document with arbitrary keys and values.
 
 ## VersionFacade
-```
+```json
 {
    {"_id":{"_id" : idOfDocument, "_meta-version" : 3}},
    // rest of document is same as in DocumentMetadataFacade
@@ -116,7 +116,7 @@
 
 ## LinkingFacade
 ### Main linking table
-```
+```json
 {
  "fromCollection": collection1,
  "toCollection" : "collection2,
@@ -133,7 +133,7 @@
 `role` is name of role which specify link between collections
 
 ### Collection linking table
-```
+```json
 {
    "fromId" : id1,
    "toId" : id2,
@@ -152,7 +152,7 @@
 
 
 ## ProjectFacade
-```
+```json
 {
    "project-id" : projId,
    "organization-id" : orgId,
@@ -189,7 +189,7 @@
 
 
 ## UserRolesFacade
-```
+```json
 {
    "organization-id" : orgId,
    "project-id" : projId,
