@@ -44,6 +44,29 @@
    
 `recently-used-documents` is an array of IDs of documents in collection, the first is the one most recently used.
 
+## ConfigurationFacade
+
+There are three collections in the system database used by `ConfigurationFacade` to store configuration:
+* `_config_user`
+* `_config_project`
+* `_config_organization`
+
+Each of these collections has the following structure:
+```json
+{
+  "name": "organizationId/projectId/userEmail",
+  "config": {
+    "attribute1": "some value",
+    "attribute2": "some other value"
+  },
+  "flags": {
+    "attribute1_overridable": false
+  }
+}
+```
+
+The only difference is in the `name` field which is `organizationId/projectId` for project configuration and just `organizationId` for organization configuration.
+
 ## DocumentMetadataFacade
 ```json
     {
