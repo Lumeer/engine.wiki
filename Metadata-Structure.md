@@ -214,7 +214,8 @@ The only difference is in the `name` field which is `organizationId/projectId` f
    "organization-name" : "name", 
    "organization-info-data" : {
       "attribute1": "value1",
-      "attribute2": "value2" 
+      "attribute2": "value2",
+      ...
    }, 
    "users" : [
       { "user" : "user1", "user-roles" : ["role1", "role2", "role3"] }, 
