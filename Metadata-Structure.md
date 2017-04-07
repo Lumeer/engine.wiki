@@ -60,7 +60,7 @@ Each of these collections has the following structure:
     "attribute2": "some other value"
   },
   "flags": {
-    "attribute1_overridable": false
+    "attribute1_restricted": true
   }
 }
 ```
