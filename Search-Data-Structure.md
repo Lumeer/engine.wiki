@@ -1,0 +1,79 @@
+This document describes the structure of search queries as well as the structure of search results.
+
+## Search Queries
+
+Queries, which are created by front-end and sent to back-end, have the following structure:
+
+```json
+{
+    "view": "",
+    "collections": ["cars", "trucks"],
+    "filter": {
+        "$gte": {
+            "range": 500
+        }
+    },
+    "fulltext": "battery electric",
+    "links": [],
+    "sort": {
+        "price": 1
+    },
+    "position": 0,
+    "limit": 100
+}
+```
+
+### View
+Specifies the view used to display the results. Although view name is shown to users in the UI, `view` field of a search query contains **view ID**. This field cannot be combined with any other field.
+
+### Collections
+Contains an array of **names of collections** where the search will be performed.
+
+### Filter
+Filters specifying **conditions** that needs to be satisfied by the search results. They should be similar to the [MongoDB query selectors](https://docs.mongodb.com/manual/reference/operator/query/).
+
+### Fulltext
+A string of **keywords** which will be used in a fulltext search.
+
+### Links
+An array of **IDs of link types** that are associated with the returned collections and documents.
+
+### Sort
+**Fields** that will be used for sorting the search results. The value `1` represents ascending while `-1` represents descending order.
+
+### Position
+A position from which the search results will be returned. All previous results will be skipped. The default value is `0`.
+
+### Limit
+The number of search results returned. This field together with `position` supports simple pagination. The default value is `20`.
+
+## Search Results
+
+Search results, which are created by back-end and sent to front-end, have the following structure:
+
+```json
+{
+    "query": {},
+    "views": {},
+    "collections": {},
+    "documents": {},
+    "links": {}
+}
+```
+
+The individual fields contain data only if the given search view or all search results are shown.
+
+### Query
+The same object which specified the search query. In case of a query containing only the view ID, the result will contain other parameters as well so they can be shown to a user in the search bar.
+
+### Views
+A list of views that match the search query. Empty unless fulltext search is made.
+
+### Collections
+A list of collections matching the search query.
+
+### Documents
+A list of documents matching the search query.
+
+### Links
+A list of link types matching the search query.
