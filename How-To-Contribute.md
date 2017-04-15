@@ -113,8 +113,28 @@ Make sure you always add only a single commit per pull request. If you have made
 
 Write good commit messages. Keep them short and self-explanatory. If you have not read [How to Write a Git Commit Message](http://chris.beams.io/posts/git-commit/), do it right now!
 
+#### YouTrack Integration
+
 If you want to link your commit with an issue in YouTrack, put an issue ID starting with # at the end of a commit message. Example:
 ```
 Use Failsafe plugin for integration tests #LMR-31
 ```
 A comment with a link to your commit will then be automatically added to the referenced issue in YouTrack.
+
+### Merging
+
+You can merge a pull-request in two different ways:
+1. Squash and merge
+2. Rebase and merge
+
+#### Squash and merge
+Use this option if the author of a pull-request made several commits during the development process but these commits would only clutter up Git history without adding any useful information.
+All commits from the pull-request will be squashed into a single one.
+
+This should be the default option if you are not sure which one to use.
+
+#### Rebase and merge
+Use this option if the author of a pull-request made several commits which should be kept in the Git history.
+
+This is typically used when there are two different changes made in a pull-request where the second change depends on the first one and you want to see both changes in the Git history.
+For example you can do a heavy refactoring in the first commit and add a new feature in the second one.
