@@ -41,3 +41,24 @@ The tests need to use Arquillian container configuration called _WildFly Managed
 If you have the test configuration like this, you should be easily able to run integration tests directly in your IDE.
 
 Make sure your IDE do not use `tests` Maven profile. Otherwise, this approach will not work.
+
+### Debugging tests in IDE
+
+If you want to debug tests in your IDE, you have to properly configure `Arquillian.xml` file and add new container for debugging.
+
+```xml
+   <container qualifier="debug">
+      <configuration>
+         <property name="jbossHome">${project.build.directory}/wildfly-10.1.0.Final</property>
+         <property name="javaVmArguments">-Xmx1024m -XX:MaxPermSize=512m -Xnoagent -Djava.compiler=NONE -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5005</property>
+      </configuration>
+   </container>
+```
+Except the `wildfly-arquillian-container-managed` Arquillian configuration dependency, `arquillian-protocol-servlet` need to be added with `debug` qualifier set. 
+
+Make sure to set also these elements in your debug settings:
+* Remote Debug 
+* Transport: Socket 
+* Debugger mode: Attach 
+* Host: localhost 
+* Port: 5005
