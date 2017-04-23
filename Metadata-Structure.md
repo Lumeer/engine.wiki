@@ -138,28 +138,29 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 ```
 
 ## LinkingFacade
-### Main linking table
+### Linking type collection
 ```json
 {
- "fromCollection": collection1,
- "toCollection" : "collection2,
- "collection_name" : internalNameOfCollection
- "role" : role
+ "project": "projectId",
+ "fromCollection": "collection1",
+ "toCollection" : "collection2",
+ "role" : "role"
 }
 ```
 `fromCollection` is name of first collection
 
 `toCollection` is name of second collection
 
-`collection_name` is internal name of collection, where links are located,
+`project` is the name of project
 
 `role` is name of role which specify link between collections
 
-### Collection linking table
+### Linking instances collection
 ```json
 {
-   "fromId" : id1,
-   "toId" : id2,
+   "type-id": "typeId",
+   "from-id" : id1,
+   "to-id" : id2,
    "attributes" : {
          "attr1" : value1,
          ....
@@ -167,11 +168,13 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 }
 ```
 
-`fromId` is id of first document,
+`type-id` is the id from linking type collection
 
-`toId` is id of second document,
+`fromId` is the id of first document,
 
-`attributes` some custom attributes of link
+`toId` is the id of second document,
+
+`attributes` are some custom attributes of link instance
 
 
 ## ProjectFacade
