@@ -108,7 +108,6 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 ## VersionFacade
 ```json
 {
-   {
     "_id":{"_id" : "idOfDocument", "_meta-version" : 3},
    // rest of document is same as in DocumentMetadataFacade
 }
@@ -226,9 +225,9 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 ## UserRolesFacade
 ```json
 {
-   "organization-id" : orgId,
-   "project-id" : projId,
-   "user-role" : role1,
+   "organization-id" : "orgId",
+   "project-id" : "projId",
+   "user-role" : "role1",
    "core-roles" : ["core1", "core2", "core3"]
 }
 ```
