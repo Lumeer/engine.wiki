@@ -70,29 +70,10 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 ## DocumentMetadataFacade
 ```json
     {
-   	"_meta-create-date" : date,
-   	"_meta-update-date" : date,
-   	"_meta-creator-user" : user_name,
-   	"_meta-update-user" : user_name,
-   	"_meta-rights" : [
-              "user_name1" : 1  //execute permissions
-              "user_name2" : 2  //write permissions
-              "user_name3" : 4  //read permissions
-              "user_name4" : 3  //execute and write permissions = 1 + 2
-              "user_name5" : 5  //read and execute permissions = 1 + 4
-              "user_name6" : 6  //write and read permissions = 2 + 4
-              "user_name7" : 7  //full permissions = 1 + 2 + 4
-              "others" : 0  //others is forced to be there, maybe if not presented, that means 0 permissions
-       ],
-       "_meta-group-rights” : [
-              "group_name1" : 1  //execute permissions
-              "group_name2" : 2  //write permissions
-              "group_name3" : 4  //read permissions
-              "group_name4" : 3  //execute and write permissions = 1 + 2
-              "group_name5" : 5  //read and execute permissions = 1 + 4
-              "group_name6" : 6  //write and read permissions = 2 + 4
-              "group_name7" : 7  //full permissions = 1 + 2 + 4
-      ]
+   	"_meta-create-date" : "date",
+   	"_meta-update-date" : "date",
+   	"_meta-creator-user" : "user_name",
+   	"_meta-update-user" : "user_name",
    	… (rest of the document) …
    }
 ```
@@ -103,11 +84,6 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 `_meta-creator-user` is user who create the document,
 
 `_meta-update-user` is user who perform last update on document,
-
-`_meta-rights` specific rights for users,
-
-`_meta-group-rights` specific rights for user groups
-
 
 ## ViewFacade
 ```json
@@ -132,7 +108,8 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 ## VersionFacade
 ```json
 {
-   {"_id":{"_id" : idOfDocument, "_meta-version" : 3}},
+   {
+    "_id":{"_id" : "idOfDocument", "_meta-version" : 3},
    // rest of document is same as in DocumentMetadataFacade
 }
 ```
@@ -159,10 +136,10 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 ```json
 {
    "type-id": "typeId",
-   "from-id" : id1,
-   "to-id" : id2,
+   "from-id" : "id1",
+   "to-id" : "id2",
    "attributes" : {
-         "attr1" : value1,
+         "attr1" : "value1",
          ....
     }
 }
@@ -180,17 +157,17 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 ## ProjectFacade
 ```json
 {
-   "project-id" : projId,
-   "organization-id" : orgId,
-   "project-name" : name,
+   "project-id" : "projId",
+   "organization-id" : "orgId",
+   "project-name" : "name",
    "users" : [
-      {"user" : user1, "user-roles":["role1", "role2", "role3"]},
-      {"user" : user2, "user-roles":["role15", "role26", "role31"]},
-      {"user" : user3, "user-roles":["role2", "role3", "role4"]},
-      {"user" : user4, "user-roles":["role2", "role3", "role5"]},
+      {"user" : "user1", "user-roles":["role1", "role2", "role3"]},
+      {"user" : "user2", "user-roles":["role15", "role26", "role31"]},
+      {"user" : "user3", "user-roles":["role2", "role3", "role4"]},
+      {"user" : "user4", "user-roles":["role2", "role3", "role5"]},
    ],
-   "_meta-icon": icon,
-   "_meta-color" : color,
+   "_meta-icon": "icon",
+   "_meta-color" : "color",
    "_meta-default-roles" : ["role1", "role15"]
 }
 ```
