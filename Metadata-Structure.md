@@ -59,9 +59,7 @@ Each of these collections has the following structure:
     "attribute1": "some value",
     "attribute2": "some other value"
   },
-  "flags": {
-    "attribute1_restricted": true
-  }
+  "flags": ["attribute1_restricted"]
 }
 ```
 
