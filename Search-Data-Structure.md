@@ -1,6 +1,6 @@
-This document describes the structure of search queries as well as the structure of search results.
+This document describes the structure of search queries, suggestions, and search results.
 
-## Search Queries
+## Queries
 
 Queries, which are created by front-end and sent to back-end, have the following structure:
 
@@ -13,7 +13,7 @@ Queries, which are created by front-end and sent to back-end, have the following
             "range": 500
         }
     },
-    "fulltext": "battery electric",
+    "text": "battery electric",
     "links": [],
     "sort": {
         "price": 1
@@ -32,7 +32,7 @@ Contains an array of **names of collections** where the search will be performed
 ### Filter
 Filters specifying **conditions** that needs to be satisfied by the search results. They should be similar to the [MongoDB query selectors](https://docs.mongodb.com/manual/reference/operator/query/).
 
-### Fulltext
+### Text
 A string of **keywords** which will be used in a fulltext search.
 
 ### Links
@@ -47,17 +47,44 @@ A position from which the search results will be returned. All previous results 
 ### Limit
 The number of search results returned. This field together with `position` supports simple pagination. The default value is `20`.
 
-## Search Results
+## Suggestions
+
+Search suggestions, which are returned by back-end to suggest the next part of the query, have the following structure:
+
+```json
+{
+  "collections": ["cars", "trucks"],
+  "documents": [
+    {
+      "id": 15,
+      "snippet": "...part of the text where the searched phrase is present..."
+    }
+  ],
+  "views": ["electricCars"],
+  "linkTypes": [
+    {
+      "id": 42,
+      "from": "cars",
+      "to": "manufacturers",
+      "role": "madeBy"
+    }
+  ]
+}
+```
+
+They do not contain the whole documents or all information about collections but just the necessary information to be shown in the suggestions under the search bar.
+
+## Results
 
 Search results, which are created by back-end and sent to front-end, have the following structure:
 
 ```json
 {
-    "query": {},
-    "views": {},
-    "collections": {},
-    "documents": {},
-    "links": {}
+    "query": [{}, {}],
+    "views": [{}, {}],
+    "collections": [{}, {}],
+    "documents": [{}, {}],
+    "links": [{}, {}]
 }
 ```
 
