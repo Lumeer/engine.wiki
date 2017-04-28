@@ -15,6 +15,7 @@ Queries, which are created by front-end and sent to back-end, have the following
     },
     "text": "battery electric",
     "links": [],
+    "tab": "all",
     "sort": {
         "price": 1
     },
@@ -37,6 +38,16 @@ A string of **keywords** which will be used in a fulltext search.
 
 ### Links
 An array of **IDs of link types** that are associated with the returned collections and documents.
+
+### Tab
+The currently selected tab on the search results screen. Possible values are:
+* all
+* documents
+* collections
+* views
+* links
+
+When the search is performed for the first time, `all` value is used by default.
 
 ### Sort
 **Fields** that will be used for sorting the search results. The value `1` represents ascending while `-1` represents descending order.
