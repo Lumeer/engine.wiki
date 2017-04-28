@@ -63,10 +63,10 @@ Search suggestions, which are returned by back-end to suggest the next part of t
       "icon": "/path/to/trucks_icon.png"
     }
   ],
-  "documents": [
+  "attributes": [
     {
-      "id": 15,
-      "snippet": "...part of the text where the searched phrase is present..."
+      "collection": "cars",
+      "attribute": "range"
     }
   ],
   "views": [
