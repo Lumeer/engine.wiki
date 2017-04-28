@@ -53,14 +53,28 @@ Search suggestions, which are returned by back-end to suggest the next part of t
 
 ```json
 {
-  "collections": ["cars", "trucks"],
+  "collections": [
+    {
+      "name": "cars",
+      "icon": "/path/to/cars_icon.png"
+    },
+    {
+      "name": "trucks",
+      "icon": "/path/to/trucks_icon.png"
+    }
+  ],
   "documents": [
     {
       "id": 15,
       "snippet": "...part of the text where the searched phrase is present..."
     }
   ],
-  "views": ["electricCars"],
+  "views": [
+    {
+      "name": "electricCars",
+      "icon": "/path/to/electric_cars_icon.png"
+    }
+  ],
   "linkTypes": [
     {
       "id": 42,
