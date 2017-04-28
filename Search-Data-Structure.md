@@ -105,11 +105,23 @@ Search results, which are created by back-end and sent to front-end, have the fo
 
 ```json
 {
-    "query": [{}, {}],
+  "query": [{}, {}],
+  "matched": {
     "views": [{}, {}],
     "collections": [{}, {}],
     "documents": [{}, {}],
     "links": [{}, {}]
+  },
+  "favorite": {
+    "views": [{}, {}],
+    "collections": [{}, {}],
+    "documents": [{}, {}]
+  },
+  "recent": {
+    "views": [{}, {}],
+    "collections": [{}, {}],
+    "documents": [{}, {}]
+  }
 }
 ```
 
@@ -118,14 +130,12 @@ The individual fields contain data only if the given search view or all search r
 ### Query
 The same object which specified the search query. In case of a query containing only the view ID, the result will contain other parameters as well so they can be shown to a user in the search bar.
 
-### Views
-A list of views that match the search query. Empty unless fulltext search is made.
+### Matched
+Lists of all views, collections, documents, and links that match the search query.
 
-### Collections
-A list of collections matching the search query.
+### Favorite
+The most popular (by some metric) views, collections, and documents. These are only returned if the **all** tab is shown.
 
-### Documents
-A list of documents matching the search query.
+### Recent
 
-### Links
-A list of link types matching the search query.
+Recently used views, collections, and documents. These are only returned if the **all** tab is shown.
