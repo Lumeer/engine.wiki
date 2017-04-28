@@ -6,21 +6,24 @@ Queries, which are created by front-end and sent to back-end, have the following
 
 ```json
 {
-    "view": "",
-    "collections": ["cars", "trucks"],
-    "filter": {
-        "$gte": {
-            "range": 500
-        }
-    },
-    "text": "battery electric",
-    "links": [],
-    "tab": "all",
-    "sort": {
-        "price": 1
-    },
-    "position": 0,
-    "limit": 100
+  "text": "battery electric",
+  "view": "LongRangeElectricVehicles",
+  "collections": ["cars", "trucks"],
+  "attributes": [
+    {
+      "collection": "cars",
+      "attribute": "range",
+      "operator": ">",
+      "value": 500
+    }
+  ],
+  "links": [],
+  "tab": "all",
+  "sort": {
+    "price": 1
+  },
+  "position": 0,
+  "limit": 100
 }
 ```
 
