@@ -237,3 +237,95 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 `user-role` is the name of the defined role,
 
 `core-roles` are core roles that define `user-role`
+
+## SecurityFacade
+
+### Organisation roles
+```json
+{
+   "organization-id":"project1",
+   "roles":{
+      "manage":{
+         "users": ["user1", "user2"],
+         "groups": ["group1"]
+      },
+      "write":{
+         "users": [],
+         "groups": ["group2"]
+      }
+   },
+}
+```
+### Project roles
+```json
+{
+   "project-id":"project1",
+   "source-type":"project",
+   "roles":{
+      "manage":{
+         "users": ["user1", "user2"],
+         "groups": ["group1"]
+      },
+      "write":{
+         "users": [],
+         "groups": ["group2"]
+      }
+   },
+}
+```
+
+### Collection roles
+```json
+{
+   "project-id":"project1",
+   "source-id":"my collection",
+   "source-type":"collection",
+   "roles":{
+      "manage":{
+         "users": ["user1", "user2"],
+         "groups": ["group1"]
+      },
+      "write":{
+         "users": [],
+         "groups": ["group2"]
+      },
+      "read":{
+         "users": [],
+         "groups": []
+      },
+      "share":{
+         "users": [],
+         "groups": ["group2"]
+      }
+   },
+}
+```
+
+### View roles
+```json
+{
+   "project-id":"project1",
+   "source-id":"my view",
+   "source-type":"view",
+   "roles":{
+      "manage":{
+         "users": ["user1", "user2"],
+         "groups": ["group1"]
+      },
+      "read":{
+         "users": [],
+         "groups": ["group2"]
+      },
+      "clone":{
+         "users": [],
+         "groups": []
+      }
+   },
+}
+```
+
+`source-id` is name of collection, or id of view, or id of project,
+
+`source-type` is collection, view or project,
+
+`project-id` is id of project where the collection/view belongs.
