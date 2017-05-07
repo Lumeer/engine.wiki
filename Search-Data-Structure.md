@@ -80,7 +80,8 @@ Search suggestions, which are returned by back-end to suggest the next part of t
   "attributes": [
     {
       "collection": "cars",
-      "attribute": "range"
+      "attribute": "range",
+      "type": "number"
     }
   ],
   "views": [
