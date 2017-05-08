@@ -92,7 +92,6 @@ Search suggestions, which are returned by back-end to suggest the next part of t
   ],
   "linkTypes": [
     {
-      "id": 42,
       "from": "cars",
       "to": "manufacturers",
       "role": "madeBy"
