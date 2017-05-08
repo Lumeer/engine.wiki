@@ -81,7 +81,7 @@ Search suggestions, which are returned by back-end to suggest the next part of t
     {
       "collection": "cars",
       "attribute": "range",
-      "type": "number"
+      "constraints": ["isNumber", "greaterThan:0"]
     }
   ],
   "views": [
