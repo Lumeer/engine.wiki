@@ -2,47 +2,41 @@
 ```json
 {
    "name":"CollectionMetadataFacadeCollectionDropOrDecrementAttribute",
-   "internal-name":"collection.collectionmetadatafacadecollectiondropordecrementattribute_0",
-   "project-id":"default",
-   "attributes":{
-      "attribute 1":{
-         "attribute-name":"attribute 1",
-         "attribute-constraints":[ "isNumber", "lessThan:3"],
-         "attribute-count":1,
-         "child-attributes":{
-            "child":{
-               "attribute-name":"child",
-               "attribute-constraints":[],
-               "attribute-count":1,
-               "child-attributes":{
-
-               }
-            }
-         }
+   "internal":"collection.collectionmetadatafacadecollectiondropordecrementattribute_0",
+   "attributes":[
+      {
+         "name":"attribute1",
+         "full-name":"attribute1",
+         "constraints":[ "isNumber", "lessThan:3"],
+         "count":2
+      },
+      {
+         "name":"child",
+         "full-name":"attribute1.child",
+         "constraints":[],
+         "count":1
       }
-   },
-   "last-time-used":   ISODate("2017-03-24T17:04:10.989   Z"),
-   "recently-used-documents":[]
+   ],
+   "last":   ISODate("2017-03-24T17:04:10.989   Z"),
+   "recently":[]
 }
 ```
 
 `name` is name of collection given by user,
 
-`internal-name` is actual name of the collection,
+`internal` is actual name of the collection,
 
-`project-id` is project ID,
+`attributes` is an array of attribute documents,
 
-`attributes` is a document, keys are names of the attributes, values are documents with metadata,
+`full-name` is `name` with all its parents,
 
-`attribute-constraints` is array of strings with constraints configurations, 
+`constraints` is array of strings with constraints configurations, 
 
-`attribute-count` is a number of documents in collection that contain the attribute, 
+`count` is a number of documents in collection that contain the attribute, 
 
-`child-attributes` are attributes of nested documents,
-
-`last-time-used` is the time when collection was used for the last time,
+`last` is the time when collection was used for the last time,
    
-`recently-used-documents` is an array of IDs of documents in collection, the first is the one most recently used.
+`recently` is an array of IDs of documents in collection, the first is the one most recently used.
 
 ## ConfigurationFacade
 
