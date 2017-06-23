@@ -49,11 +49,14 @@ Each of these collections has the following structure:
 ```json
 {
   "name": "organizationId/projectId/userEmail",
-  "config": {
-    "attribute1": "some value",
-    "attribute2": "some other value"
-  },
-  "flags": ["attribute1_restricted"]
+  "configs": [
+               {
+                "key" : "config1",
+                "value" : "value1",
+                "description" : "some description...",
+                "restricted" : true/false
+               },
+              {},{},...
 }
 ```
 
