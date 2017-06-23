@@ -154,15 +154,8 @@ The only difference is in the `name` field which is `organizationId/projectId` f
    "project-id" : "projId",
    "organization-id" : "orgId",
    "project-name" : "name",
-   "users" : [
-      {"user" : "user1", "user-roles":["role1", "role2", "role3"]},
-      {"user" : "user2", "user-roles":["role15", "role26", "role31"]},
-      {"user" : "user3", "user-roles":["role2", "role3", "role4"]},
-      {"user" : "user4", "user-roles":["role2", "role3", "role5"]},
-   ],
    "_meta-icon": "icon",
    "_meta-color" : "color",
-   "_meta-default-roles" : ["role1", "role15"]
 }
 ```
 
@@ -172,14 +165,9 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 
 `project-name` is unique name of the project,
 
-`users` is array of users and their roles,
-
 `_meta-icon` is icon of the project,
 
 `_meta-color` is default color of the project,
-
-`_meta-default-roles` are default role for newly created users
-
 
 ## OrganizationFacade
 ```json
@@ -191,14 +179,8 @@ The only difference is in the `name` field which is `organizationId/projectId` f
       "attribute2": "value2",
       ...
    }, 
-   "users" : [
-      { "user" : "user1", "user-roles" : ["role1", "role2", "role3"] }, 
-      { "user" : "user2", "user-roles" : ["role4", "role10", "role12"] }, 
-      { "user" : "user3", "user-roles" : ["role3", "role52", "role9"] }
-   ],
    "_meta-icon" : "icon", 
    "_meta-color" : "color",
-   "_meta-default-roles" : ["role1", "role2"]
 } 
 ```
 
@@ -208,33 +190,30 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 
 `organization-info-data` is a list of additional organization pieces of information,
 
-`users` is an array of users and their roles,
-
 `_meta-icon` is an icon of the organization,
 
 `_meta-color` is default color of the organization,
 
-`_meta-default-roles` are default roles for newly created users in the organization
 
-
-## UserRolesFacade
+## UserGroupFacade
+### UserGroup
 ```json
 {
    "organization-id" : "orgId",
-   "project-id" : "projId",
-   "user-role" : "role1",
-   "core-roles" : ["core1", "core2", "core3"]
+   "users" : [
+              { "user" : "user1", "groups": ["group1", "group2, "group3"] },
+              { "user" : "user2", "groups": ["group3", "group2, "group4"] }
+             ]
 }
 ```
 
-`organization-id` is id of the organization,
-
-`project-id` is unique id of the project,
-
-`user-role` is the name of the defined role,
-
-`core-roles` are core roles that define `user-role`
-
+### Group
+```json
+{
+   "organization-id" : "orgId",
+   "groups": ["group1", "group2, "group3"] 
+}
+```
 ## SecurityFacade
 
 ### Organisation roles
