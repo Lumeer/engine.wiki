@@ -54,9 +54,14 @@ Each of these collections has the following structure:
                 "key" : "config1",
                 "value" : "value1",
                 "description" : "some description...",
-                "restricted" : true/false
+                "restricted" : true
                },
-              {},{},...
+               {
+                "key" : "config2",
+                "value" : "value2",
+                "description" : "some other description...",
+                "restricted" : false
+               }
 }
 ```
 
