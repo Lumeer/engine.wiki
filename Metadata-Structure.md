@@ -62,6 +62,7 @@ Each of these collections has the following structure:
                 "description" : "some other description...",
                 "restricted" : false
                }
+             ]
 }
 ```
 
