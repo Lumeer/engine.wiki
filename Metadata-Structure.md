@@ -199,11 +199,14 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 ### UserGroup
 ```json
 {
-   "organization-id" : "orgId",
-   "users" : [
-              { "user" : "user1", "groups": ["group1", "group2, "group3"] },
-              { "user" : "user2", "groups": ["group3", "group2, "group4"] }
-             ]
+	"organization-id": "orgId",
+	"users": [{
+		"user": "user1",
+		"groups": ["group1", "group2", "group3 "]
+	}, {
+		"user": "user2",
+		"groups": ["group3", "group2", "group4 "]
+	}]
 }
 ```
 
@@ -211,7 +214,7 @@ The only difference is in the `name` field which is `organizationId/projectId` f
 ```json
 {
    "organization-id" : "orgId",
-   "groups": ["group1", "group2, "group3"] 
+   "groups": ["group1", "group2", "group3"] 
 }
 ```
 ## SecurityFacade
