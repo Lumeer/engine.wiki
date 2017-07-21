@@ -102,6 +102,8 @@ If you are requested to do some changes after the code review, follow these step
 ### Commits
 Make sure you always add only a single commit per pull request. If you have made several commits during your development process, squash them into one before sending a pull request.
 
+However, when making changes in the pull-request after a review, it is better to make new commits. This is just for a reviewer so they can easily what has been changed. The commit will be squashed into a single one when merging the pull-request.
+
 Write good commit messages. Keep them short and self-explanatory. If you have not read [How to Write a Git Commit Message](http://chris.beams.io/posts/git-commit/), do it right now!
 
 #### YouTrack Integration
