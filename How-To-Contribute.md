@@ -90,23 +90,14 @@ Follow these steps to make your contribution as smooth as possible:
 
 If you are requested to do some changes after the code review, follow these steps:
 
-1. Amend your existing commit:
-
-    ```
-    git commit -a --amend
-    ```
-
+1. Create a new commit with additional changes.
 2. If there were any changes in the upstream branch in the meantime, update your local branch with these changes:
 
     ```
     git pull -r upstream devel
     ```
 
-3. Push your commit to your fork:
-
-    ```
-    git push --force
-    ```
+3. Push your commit to your fork.
 
 ### Commits
 Make sure you always add only a single commit per pull request. If you have made several commits during your development process, squash them into one before sending a pull request.
