@@ -8,7 +8,7 @@ Before you start working on this project, you will need to set up your Git repos
 3. Fork Lumeer engine repository by following [this guide](https://help.github.com/articles/fork-a-repo/).
 
 ## Code style
-In order to avoid unnecessary formatting commits, all developers are required to use the same code style. You can find code style configuration files for your IDE in [code-formatting](https://github.com/Lumeer/engine/tree/devel/code-formatting) folder.
+In order to avoid unnecessary formatting commits, all developers are required to use the same code style. You can find code style configuration files for your IDE in [code-style](https://github.com/Lumeer/engine/tree/devel/code-style) folder.
 
 The source code is also checked by [Maven Checkstyle Plugin](https://maven.apache.org/plugins/maven-checkstyle-plugin/). Try to fix all warnings from its report when making changes in this project. Besides other things, it also controls if you add [JavaDoc](https://en.wikipedia.org/wiki/Javadoc) to your code.
 
