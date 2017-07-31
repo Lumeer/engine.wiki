@@ -21,7 +21,25 @@
       }
    ],
    "last":   ISODate("2017-03-24T17:04:10.989   Z"),
-   "recently":[]
+   "recently":[],
+   "roles":{
+      "manage":{
+         "users": ["user1", "user2"],
+         "groups": ["group1"]
+      },
+      "write":{
+         "users": [],
+         "groups": ["group2"]
+      },
+      "read":{
+         "users": [],
+         "groups": []
+      },
+      "share":{
+         "users": [],
+         "groups": ["group2"]
+      }
+   }
 }
 ```
 
@@ -264,33 +282,6 @@ The only difference is in the `name` field which is `organizationId/projectId` f
          "groups": ["group1"]
       },
       "write":{
-         "users": [],
-         "groups": ["group2"]
-      }
-   },
-}
-```
-
-### Collection roles
-```json
-{
-   "project-id":"project1",
-   "source-id":"my collection",
-   "source-type":"collection",
-   "roles":{
-      "manage":{
-         "users": ["user1", "user2"],
-         "groups": ["group1"]
-      },
-      "write":{
-         "users": [],
-         "groups": ["group2"]
-      },
-      "read":{
-         "users": [],
-         "groups": []
-      },
-      "share":{
          "users": [],
          "groups": ["group2"]
       }
