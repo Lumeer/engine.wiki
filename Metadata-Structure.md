@@ -71,6 +71,8 @@
 
 `recently` is an array of IDs of documents in collection, the first is the one most recently used.
 
+`permissions` is structure of user and group permisisions of collectioon
+
 
 ## ConfigurationFacade
 
