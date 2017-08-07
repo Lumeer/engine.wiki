@@ -22,22 +22,28 @@
    ],
    "last":   ISODate("2017-03-24T17:04:10.989   Z"),
    "recently":[],
-   "roles":{
-      "manage":{
-         "users": ["user1", "user2"],
-         "groups": ["group1"]
+   "permissions":{
+      "users":[
+          { 
+         "name": "user1",
+         "roles": ["manage", "read"]
+          },
+          { 
+         "name": "user2",
+         "roles": ["write", "read"]
+          }
+        ]
       },
-      "write":{
-         "users": [],
-         "groups": ["group2"]
-      },
-      "read":{
-         "users": [],
-         "groups": []
-      },
-      "share":{
-         "users": [],
-         "groups": ["group2"]
+      "groups":[
+          { 
+         "name": "group1",
+         "roles": ["manage", "read"]
+          },
+          { 
+         "name": "group2",
+         "roles": ["write", "read"]
+          }
+        ]
       }
    }
 }
