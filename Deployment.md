@@ -1,4 +1,5 @@
 This document describes how to use **IntelliJ IDEA** to quickly deploy the application to WildFly application server during the development process. You will need **Ultimate Edition** since the features used here are not available in the Community Edition.
+Most of the steps and principles can be applied to another IDE as well.
 
 ## MongoDB Configuration
 
