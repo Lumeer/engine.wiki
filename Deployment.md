@@ -39,7 +39,7 @@ In order to be able to deploy the application by one click, you will need to con
     1. Select the path to your copy of `wildfly-10.1.0.Final` directory
     1. Save the changes
 1. Modify **Run/Debug Configurations**
-    1. Go to _Run -> Run/Debug Configurations_
+    1. Go to _Run -> Edit Configurations..._
     1. Click on a green plus button
     1. Select _JBoss Server -> Local_
     1. Change the name to _Lumeer WildFly_
