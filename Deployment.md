@@ -2,7 +2,11 @@ This document describes how to use **IntelliJ IDEA** to quickly deploy the appli
 
 ## MongoDB Configuration
 
-You will need your own local instance of MongoDB to run the application on your machine:
+You will need your own local instance of MongoDB to run the application on your machine. 
+
+You can either use docker or the manual way listed below. For docker, run `docker run -itd --name my-mongo mongo`. To stop it run `docker stop my-mongo`. To start it again later with the previous data run `docker start my-mongo`. To discard it, while stopped run `docker rm my-mongo`.
+
+Alternative manual way:
 
 1. Install MongoDB
     1. Go to [MongoDB Download Center](https://www.mongodb.com/download-center)
