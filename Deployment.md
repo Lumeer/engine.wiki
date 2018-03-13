@@ -59,3 +59,7 @@ After you have successfully configured both MongoDB and WildFly, you can run the
     1. Make some changes in the code
     1. Click _Update application_ button in the left panel on the bottom of the screen
     1. Choose if you want to restart the whole server or just redeploy the application
+
+## Web UI Deployment
+
+See [web-ui README](https://github.com/Lumeer/web-ui/blob/devel/README.md).
