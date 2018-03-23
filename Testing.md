@@ -61,3 +61,6 @@ Make sure to set also these elements in your debug settings:
 * Debugger mode: Attach 
 * Host: localhost 
 * Port: 5005
+
+Example configuration:
+[[https://github.com/Lumeer/lumeer.github.io/blob/master/img/lumeer-debug.png]]
