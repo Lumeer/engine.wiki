@@ -50,11 +50,10 @@ If you want to debug tests in your IDE, you have to properly configure `Arquilli
    <container qualifier="debug">
       <configuration>
          <property name="jbossHome">${project.build.directory}/wildfly-10.1.0.Final</property>
-         <property name="javaVmArguments">-Xmx1024m -XX:MaxPermSize=512m -Xnoagent -Djava.compiler=NONE -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5005</property>
+         <property name="javaVmArguments">-Xmx1024m [paste config line from IntelliJ IDEA - see below]</property>
       </configuration>
    </container>
 ```
-Except the `wildfly-arquillian-container-managed` Arquillian configuration dependency, `arquillian-protocol-servlet` need to be added with `debug` qualifier set. 
 
 Make sure to set also these elements in your debug settings:
 * Remote Debug 
