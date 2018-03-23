@@ -44,7 +44,7 @@ Make sure your IDE do not use `tests` Maven profile. Otherwise, this approach wi
 
 ### Debugging tests in IDE
 
-If you want to debug tests in your IDE, you have to properly configure `Arquillian.xml` file and add new container for debugging.
+If you want to debug tests in your IDE, you have to properly configure `war/src/test/resources/arquillian.xml` file and add new container for debugging.
 
 ```xml
    <container qualifier="debug">
