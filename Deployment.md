@@ -46,7 +46,7 @@ In order to be able to deploy the application by one click, you will need to con
     1. Choose the previously added application server
     1. Change the URL to `http://localhost:8080/lumeer-engine`
     1. On the _Deployment_ tab add new artifact `engine-war:war`
-    1. Set environment property SKIP_SECURITY=true
+    1. Set environment property `SKIP_SECURITY=true`
     1. Save the settings
 
 ## Application Deployment
