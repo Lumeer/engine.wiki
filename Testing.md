@@ -1,3 +1,10 @@
+## Important
+
+**!!! When running tests, always set the following environment variable to skip Auth0 authentication:**
+```
+SKIP_SECURITY=true
+```
+
 ## Unit tests
 
 Unit tests are automatically run every time you build the project using the following command:
