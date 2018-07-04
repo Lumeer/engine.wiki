@@ -27,7 +27,7 @@ In order to be able to deploy the application by one click, you will need to con
     1. Open a command line in the `engine` folder
     1. Run `mvn clean install -DskipTests`
     1. Go to `war/target` folder
-    1. Copy `wildfly-10.1.0.Final` to some other location (preferably outside of the project)
+    1. Copy `wildfly-12.0.0.Final` to some other location (preferably outside of the project)
 1. Enable **JBoss Integration** plugin
     1. Open IntelliJ IDEA
     1. Go to _File -> Settings -> Plugins_
@@ -36,7 +36,7 @@ In order to be able to deploy the application by one click, you will need to con
 1. Add a new application server
     1. Go to _File -> Settings -> Build, Execution, Deployment -> Application Servers_
     1. Click on a green plus button (Add application server)
-    1. Select the path to your copy of `wildfly-10.1.0.Final` directory
+    1. Select the path to your copy of `wildfly-12.0.0.Final` directory
     1. Save the changes
 1. Modify **Run/Debug Configurations**
     1. Go to _Run -> Edit Configurations..._
@@ -46,6 +46,7 @@ In order to be able to deploy the application by one click, you will need to con
     1. Choose the previously added application server
     1. Change the URL to `http://localhost:8080/lumeer-engine`
     1. On the _Deployment_ tab add new artifact `engine-war:war`
+    1. Set environment property SKIP_SECURITY=true
     1. Save the settings
 
 ## Application Deployment
