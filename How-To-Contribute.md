@@ -7,6 +7,10 @@ Before you start working on this project, you will need to set up your Git repos
 2. Set up your Git by following [these instructions](https://help.github.com/articles/set-up-git/).
 3. Fork Lumeer engine repository by following [this guide](https://help.github.com/articles/fork-a-repo/).
 
+## IntelliJ Idea Setup
+Make sure you have installed Java 10 and set it as project language level and also as a runtime environment running your Idea. Idea complaints about a couple of packages despite the fact these are in dependencies. This is [How to fix it](https://youtrack.jetbrains.com/issue/IDEA-189060).
+Add `--add-modules=java.xml.bind --add-modules=java.xml.ws.annotation`.
+
 ## Code style
 In order to avoid unnecessary formatting commits, all developers are required to use the same code style. You can find code style configuration files for your IDE in [code-style](https://github.com/Lumeer/engine/tree/devel/code-style) folder.
 
