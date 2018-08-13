@@ -4,7 +4,8 @@ To quickly start backend including an embedded MongoDB you can follow these step
 
 1. Make sure you have built the backend with `mvn install -DskipTests`.
 2. Change to the `war` directory.
-3. Run `mvn wildfly:run -PstartEngine`.
+3. Copy `settings.xml` from the `war` directory to your Maven home (typically `~/.m2`), or copy&paste its content to the relevant parts of your existing `settings.xml` file.
+3. While still located in the `war` directory, run `mvn wildfly:run -PstartEngine`.
 4. To stop the running backend, simply press `Ctrl+C`.
 
 The rest of this document describes how to use **IntelliJ IDEA** to quickly deploy the application to WildFly application server during the development process. You will need **Ultimate Edition** since the features used here are not available in the Community Edition.
