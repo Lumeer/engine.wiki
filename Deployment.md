@@ -1,4 +1,13 @@
-This document describes how to use **IntelliJ IDEA** to quickly deploy the application to WildFly application server during the development process. You will need **Ultimate Edition** since the features used here are not available in the Community Edition.
+## Quickstart
+
+To quickly start backend including an embedded MongoDB you can follow these steps:
+
+1. Make sure you have built the backend with `mvn install -DskipTests`.
+2. Change to the `war` directory.
+3. Run `mvn wildfly:run -PstartEngine`.
+4. To stop the running backend, simply press `Ctrl+C`.
+
+The rest of this document describes how to use **IntelliJ IDEA** to quickly deploy the application to WildFly application server during the development process. You will need **Ultimate Edition** since the features used here are not available in the Community Edition.
 Most of the steps and principles can be applied to another IDE as well.
 
 ## MongoDB Configuration
