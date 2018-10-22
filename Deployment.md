@@ -10,10 +10,12 @@ To quickly start backend including an embedded MongoDB you can follow these step
 
 The rest of this document describes how to use **IntelliJ IDEA** to quickly deploy the application to WildFly application server during the development process. You will need **Ultimate Edition** since the features used here are not available in the Community Edition.
 Most of the steps and principles can be applied to another IDE as well.
+While deploying the backend to an externally started WildFly server, you also need a standalone MongoDB instance running.
 
 ## MongoDB Configuration
 
-You will need your own local instance of MongoDB to run the application on your machine. 
+A local instance of MongoDB is needed when: deploying application to a standalone WildFly server.
+Separate MongoDB is not needed when: running tests (they span their own embedded MongoDB), when starting backed via Maven (as described above).
 
 You can either use docker or the manual way listed below. For docker, run `docker run -itd -p 27017:27017 --name my-mongo mongo`. To stop it run `docker stop my-mongo`. To start it again later with the previous data run `docker start my-mongo`. To discard it, while stopped run `docker rm my-mongo`.
 
@@ -31,13 +33,15 @@ You can use [MongoDB plugin](https://plugins.jetbrains.com/plugin/7141-mongo-plu
 
 ## WildFly Configuration
 
+Prerequisite: Installed JDK 11.
+
 In order to be able to deploy the application by one click, you will need to configure WildFly in your IDE:
 
 1. Prepare WildFly application server
     1. Open a command line in the `engine` folder
     1. Run `mvn clean install -DskipTests`
     1. Go to `war/target` folder
-    1. Copy `wildfly-13.0.0.Final` to some other location (preferably outside of the project)
+    1. Copy `wildfly-14.0.1.Final` to some other location (preferably outside of the project)
 1. Enable **JBoss Integration** plugin
     1. Open IntelliJ IDEA
     1. Go to _File -> Settings -> Plugins_
@@ -46,7 +50,7 @@ In order to be able to deploy the application by one click, you will need to con
 1. Add a new application server
     1. Go to _File -> Settings -> Build, Execution, Deployment -> Application Servers_
     1. Click on a green plus button (Add application server)
-    1. Select the path to your copy of `wildfly-13.0.0.Final` directory
+    1. Select the path to your copy of `wildfly-14.0.1.Final` directory
     1. Save the changes
 1. Modify **Run/Debug Configurations**
     1. Go to _Run -> Edit Configurations..._
