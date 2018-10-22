@@ -31,9 +31,18 @@ Alternative manual way:
 
 You can use [MongoDB plugin](https://plugins.jetbrains.com/plugin/7141-mongo-plugin) for IntelliJ IDEA to see the actual content of the database.
 
-## WildFly Configuration
+## Importing the project
 
 Prerequisite: Installed JDK 11.
+
+After importing the Maven project open _File -> Project Structure..._ and check the following:
+
+1. _SDKs_ has JDK 11 added.
+1. _Project_ has _Projeck SDK_ set to version 11 and _Project language level_ to 11 as well.
+1. In _Modules_ all modules' language level set to 11.
+
+
+## WildFly Configuration
 
 In order to be able to deploy the application by one click, you will need to configure WildFly in your IDE:
 
@@ -59,6 +68,7 @@ In order to be able to deploy the application by one click, you will need to con
     1. Change the name to _Lumeer WildFly_
     1. Choose the previously added application server
     1. Change the URL to `http://localhost:8080/lumeer-engine`
+    1. Configure _VM options_ to: `--add-modules=java.se`
     1. On the _Deployment_ tab add new artifact `engine-war:war`
     1. Set environment property `SKIP_SECURITY=true`
     1. Save the settings
