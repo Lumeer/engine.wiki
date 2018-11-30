@@ -5,6 +5,13 @@
 SKIP_SECURITY=true
 ```
 
+## Skipping resource limits
+
+You might want to disable checking for exceeding resource limits of the free plan. This is done by setting the following environment property:
+```
+SKIP_LIMITS=true
+```
+
 ## Unit tests
 
 Unit tests are automatically run every time you build the project using the following command:
@@ -56,7 +63,7 @@ If you want to debug tests in your IDE, you have to properly configure `war/src/
 ```xml
    <container qualifier="debug">
       <configuration>
-         <property name="jbossHome">${project.build.directory}/wildfly-13.0.0.Final</property>
+         <property name="jbossHome">${project.build.directory}/wildfly-14.0.1.Final</property>
          <property name="javaVmArguments">-Xmx1024m [paste config line from IntelliJ IDEA - see below]</property>
       </configuration>
    </container>
@@ -73,5 +80,5 @@ Example configuration:
 [[https://github.com/Lumeer/lumeer.github.io/blob/master/img/lumeer-debug.png]]
 
 Sometimes, IDE complains about already existing deployment `lumeer-test.war`. To resolve this:
-1. Edit `war/target/wildfly-13.0.0.Final/standalone/configuration/standalone.xml` and near the bottom of the file, completely remove `<deployments>...</deployments>` section.
-2. Remove `war/target/wildfly-13.0.0.Final/standalone/[data,log,tmp]` directories.
+1. Edit `war/target/wildfly-14.0.1.Final/standalone/configuration/standalone.xml` and near the bottom of the file, completely remove `<deployments>...</deployments>` section.
+2. Remove `war/target/wildfly-14.0.1.Final/standalone/[data,log,tmp]` directories.
