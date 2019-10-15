@@ -33,13 +33,13 @@ You can use [MongoDB plugin](https://plugins.jetbrains.com/plugin/7141-mongo-plu
 
 ## Importing the project
 
-Prerequisite: Installed JDK 11.
+Prerequisite: Installed JDK 13.
 
 After importing the Maven project open _File -> Project Structure..._ and check the following:
 
-1. _SDKs_ has JDK 11 added.
-1. _Project_ has _Projeck SDK_ set to version 11 and _Project language level_ to 11 as well.
-1. In _Modules_ all modules' language level set to 11.
+1. _SDKs_ has JDK 13 added.
+1. _Project_ has _Projeck SDK_ set to version 13 and _Project language level_ to 13 as well.
+1. In _Modules_ all modules' language level set to 13.
 
 
 ## WildFly Configuration
@@ -50,7 +50,7 @@ In order to be able to deploy the application by one click, you will need to con
     1. Open a command line in the `engine` folder
     1. Run `mvn clean install -DskipTests`
     1. Go to `war/target` folder
-    1. Copy `wildfly-14.0.1.Final` to some other location (preferably outside of the project)
+    1. Copy `wildfly-17.0.1.Final` to some other location (preferably outside of the project)
 1. Enable **JBoss Integration** plugin
     1. Open IntelliJ IDEA
     1. Go to _File -> Settings -> Plugins_
@@ -59,7 +59,7 @@ In order to be able to deploy the application by one click, you will need to con
 1. Add a new application server
     1. Go to _File -> Settings -> Build, Execution, Deployment -> Application Servers_
     1. Click on a green plus button (Add application server)
-    1. Select the path to your copy of `wildfly-14.0.1.Final` directory
+    1. Select the path to your copy of `wildfly-17.0.1.Final` directory
     1. Save the changes
 1. Modify **Run/Debug Configurations**
     1. Go to _Run -> Edit Configurations..._
