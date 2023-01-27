@@ -8,8 +8,8 @@ Before you start working on this project, you will need to set up your Git repos
 3. Fork Lumeer engine repository by following [this guide](https://help.github.com/articles/fork-a-repo/).
 
 ## IntelliJ Idea Setup
-Make sure you have installed Java 10 and set it as project language level and also as a runtime environment running your Idea. Idea complaints about a couple of packages despite the fact these are in dependencies. This is [How to fix it](https://youtrack.jetbrains.com/issue/IDEA-189060).
-Add `--add-modules=java.xml.bind --add-modules=java.xml.ws.annotation`.
+Make sure you have installed Java 17 and set it as project language level and also as a runtime environment running your Idea. Idea complaints about a couple of packages despite the fact these are in dependencies. This is [How to fix it](https://youtrack.jetbrains.com/issue/IDEA-189060).
+Add `--add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED`.
 
 ## Code style
 In order to avoid unnecessary formatting commits, all developers are required to use the same code style. You can find code style configuration files for your IDE in [code-style](https://github.com/Lumeer/engine/tree/devel/code-style) folder.
@@ -23,7 +23,7 @@ Add the following license header at the beginning of every Java file you add to 
 /*
  * Lumeer: Modern Data Definition and Processing Platform
  *
- * Copyright (C) since 2017 Answer Institute, s.r.o. and/or its affiliates.
+ * Copyright (C) since 2017 Lumeer.io, s.r.o. and/or its affiliates.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -108,14 +108,6 @@ Make sure you always add only a single commit per pull request. If you have made
 However, when making changes in the pull-request after a review, it is better to make new commits. This is just for a reviewer so they can easily what has been changed. The commit will be squashed into a single one when merging the pull-request.
 
 Write good commit messages. Keep them short and self-explanatory. If you have not read [How to Write a Git Commit Message](http://chris.beams.io/posts/git-commit/), do it right now!
-
-#### YouTrack Integration
-
-If you want to link your commit with an issue in YouTrack, put an issue ID starting with # at the end of a commit message. Example:
-```
-Use Failsafe plugin for integration tests #LMR-31
-```
-A comment with a link to your commit will then be automatically added to the referenced issue in YouTrack.
 
 ### Merging
 
