@@ -33,13 +33,13 @@ You can use [MongoDB plugin](https://plugins.jetbrains.com/plugin/7141-mongo-plu
 
 ## Importing the project
 
-Prerequisite: Installed JDK 13.
+Prerequisite: Installed JDK 21.
 
 After importing the Maven project open _File -> Project Structure..._ and check the following:
 
-1. _SDKs_ has JDK 13 added.
-1. _Project_ has _Projeck SDK_ set to version 13 and _Project language level_ to 13 as well.
-1. In _Modules_ all modules' language level set to 13.
+1. _SDKs_ has JDK 21 added.
+1. _Project_ has _Projeck SDK_ set to version 21 and _Project language level_ to 20.
+1. In _Modules_ all modules' language level set to 20.
 
 
 ## WildFly Configuration
@@ -50,27 +50,26 @@ In order to be able to deploy the application by one click, you will need to con
     1. Open a command line in the `engine` folder
     1. Run `mvn clean install -DskipTests`
     1. Go to `war/target` folder
-    1. Copy `wildfly-17.0.1.Final` to some other location (preferably outside of the project)
+    1. Copy `wildfly-30.0.0.Final` to some other location (preferably outside of the project)
 1. Enable **JBoss Integration** plugin
     1. Open IntelliJ IDEA
-    1. Go to _File -> Settings -> Plugins_
-    1. Find and check _JBoss Integration_
+    1. Go to _File -> Settings -> Plugins_ or _IntelliJ IDEA -> Settings -> Plugins_ on MacOS
+    1. Find and check _WildFly_
     1. Apply the changes and restart the IDE
 1. Add a new application server
     1. Go to _File -> Settings -> Build, Execution, Deployment -> Application Servers_
     1. Click on a green plus button (Add application server)
-    1. Select the path to your copy of `wildfly-17.0.1.Final` directory
+    1. Select the path to your copy of `wildfly-30.0.0.Final` directory
     1. Save the changes
 1. Modify **Run/Debug Configurations**
     1. Go to _Run -> Edit Configurations..._
-    1. Click on a green plus button
-    1. Select _JBoss Server -> Local_
-    1. Change the name to _Lumeer WildFly_
+    1. Click on the plus button above the list on the left
+    1. Select _JBoss/WildFly Server -> Local_
     1. Choose the previously added application server
     1. Change the URL to `http://localhost:8080/lumeer-engine`
-    1. Configure _VM options_ to: `--add-modules=java.se`
-    1. On the _Deployment_ tab add new artifact `engine-war:war`
-    1. Set environment property `SKIP_SECURITY=true`
+    1. Configure _VM options_ to: `-Djboss.server.default.config=standalone.xml -XX:+ExitOnOutOfMemoryError -Xmx1g -Xms1g -XX:+UnlockExperimentalVMOptions -XX:+EnableJVMCI -XX:+UseJVMCICompiler --upgrade-module-path=/Users/mvecera/bin/compiler/ --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED`
+    1. On the _Deployment_ tab add new artifact `engine-war:war exploded`
+    1. On the _Startup/Connection_ tab set environment properties `SKIP_SECURITY=true`, `SKIP_LIMITS=true`, `SKIP_PAYMENTS=true`, `ADMIN_USER_EMAILS=<your user email>`
     1. Save the settings
 
 ## Application Deployment
@@ -78,7 +77,7 @@ In order to be able to deploy the application by one click, you will need to con
 After you have successfully configured both MongoDB and WildFly, you can run the application from your IDE:
 
 1. Deploy the application
-    1. Select previously created _Lumeer WildFly_ configuration in the top right corner of the screen.
+    1. Select previously created _WildFly 30_ configuration in the top right corner of the screen.
     1. Click run button and wait for the deployment
     1. Access [some REST endpoint](http://localhost:8080/lumeer-engine/rest/example/document) from your browser
 1. Redeploy the application
