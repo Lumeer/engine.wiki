@@ -80,5 +80,5 @@ Example configuration:
 [[https://github.com/Lumeer/lumeer.github.io/blob/master/img/lumeer-debug.png]]
 
 Sometimes, IDE complains about already existing deployment `lumeer-test.war`. To resolve this:
-1. Edit `war/target/wildfly-14.0.1.Final/standalone/configuration/standalone.xml` and near the bottom of the file, completely remove `<deployments>...</deployments>` section.
-2. Remove `war/target/wildfly-14.0.1.Final/standalone/[data,log,tmp]` directories.
+1. Edit `war/target/wildfly-30.0.0.Final/standalone/configuration/standalone.xml` and near the bottom of the file, completely remove `<deployments>...</deployments>` section.
+2. Remove `war/target/wildfly-30.0.0.Final/standalone/[data,log,tmp]` directories.
