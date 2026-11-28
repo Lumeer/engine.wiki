@@ -18,7 +18,7 @@ Use this when you already have MongoDB running (for example in Docker, see below
 2. Change to the `war` directory and run:
 
 ```bash
-SKIP_SECURITY=true SKIP_LIMITS=true SKIP_PAYMENTS=true \
+SKIP_LIMITS=true SKIP_PAYMENTS=true \
 mvn wildfly:run -Djboss-as.home=target/wildfly-42.0.0.Final \
   -Dwildfly.javaOpts="-Xmx2g -Xms1g"
 ```
@@ -29,7 +29,9 @@ Notes:
 
 * Do not add `-PstartEngine` here, it would start the embedded MongoDB.
 * `-Djboss-as.home` is required. Without it the plugin downloads a plain WildFly that lacks the GraalVM module, and automations fail.
-* `SKIP_SECURITY`, `SKIP_LIMITS` and `SKIP_PAYMENTS` are read from the environment only. They cannot be passed as Java options.
+* `SKIP_LIMITS` and `SKIP_PAYMENTS` are read from the environment only. They cannot be passed as Java options.
+* Login goes through the `lumeer-local` Auth0 tenant configured in `war/src/main/webapp/WEB-INF/web.xml`, which matches the defaults of the web UI. Add your email to `admin_user_emails` in the properties file to get admin rights.
+* Do not set `SKIP_SECURITY` together with the default web UI. With it the backend does not load its Auth0 configuration, the login fails with `'domain' cannot be null!` in the server log, and the browser keeps returning to the Auth0 consent page. Use `SKIP_SECURITY=true` only when the web UI runs with `auth: false` in `src/environments/configuration.local.ts`; all requests are then served as the built-in user `aturing@lumeer.io`.
 * `-Dwildfly.javaOpts` sets the JVM options of the server. Memory settings are enough; WildFly adds the `--add-opens` and `--add-exports` options on its own.
 
 ### Custom configuration
@@ -41,7 +43,7 @@ The backend reads its defaults from `defaults-dev.properties` in `lumeer-core/sr
 3. Start the backend with the `LUMEER_DEFAULTS` environment variable:
 
 ```bash
-SKIP_SECURITY=true SKIP_LIMITS=true SKIP_PAYMENTS=true \
+SKIP_LIMITS=true SKIP_PAYMENTS=true \
 LUMEER_DEFAULTS=defaults-dev-<your name>.properties \
 mvn wildfly:run -Djboss-as.home=target/wildfly-42.0.0.Final \
   -Dwildfly.javaOpts="-Xmx2g -Xms1g"
@@ -112,7 +114,7 @@ In order to be able to deploy the application by one click, you will need to con
     1. Change the URL to `http://localhost:8080/lumeer-engine`
     1. Configure _VM options_ to: `-Djboss.server.default.config=standalone.xml -XX:+ExitOnOutOfMemoryError -Xmx1g -Xms1g --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED`
     1. On the _Deployment_ tab add new artifact `engine-war:war exploded`
-    1. On the _Startup/Connection_ tab set environment properties `SKIP_SECURITY=true`, `SKIP_LIMITS=true`, `SKIP_PAYMENTS=true` (admin users are set by `admin_user_emails` in the properties file, see _Custom configuration_ above)
+    1. On the _Startup/Connection_ tab set environment properties `SKIP_LIMITS=true`, `SKIP_PAYMENTS=true` (see the note about `SKIP_SECURITY` above; admin users are set by `admin_user_emails` in the properties file, see _Custom configuration_ above)
     1. Save the settings
 
 ## Application Deployment
